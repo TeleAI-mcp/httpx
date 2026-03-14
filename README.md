@@ -1,31 +1,55 @@
-<p align="center">
-  <a href="https://www.python-httpx.org/"><img width="350" height="208" src="https://raw.githubusercontent.com/encode/httpx/master/docs/img/butterfly.png" alt='HTTPX'></a>
-</p>
+# HTTPX
 
-<p align="center"><strong>HTTPX</strong> <em>- A next-generation HTTP client for Python.</em></p>
-
-<p align="center">
-<a href="https://github.com/encode/httpx/actions">
-    <img src="https://github.com/encode/httpx/workflows/Test%20Suite/badge.svg" alt="Test Suite">
-</a>
-<a href="https://pypi.org/project/httpx/">
-    <img src="https://badge.fury.io/py/httpx.svg" alt="Package version">
-</a>
-</p>
-
-HTTPX is a fully featured HTTP client library for Python 3. It includes **an integrated command line client**, has support for both **HTTP/1.1 and HTTP/2**, and provides both **sync and async APIs**.
+A next-generation HTTP client for Python.
 
 ---
 
-Install HTTPX using pip:
+[![Test Suite](https://github.com/encode/httpx/workflows/Test%20Suite/badge.svg)](https://github.com/encode/httpx/actions?query=workflow%3A%22Test+Suite%22)
+[![Package](https://github.com/encode/httpx/workflows/Package/badge.svg)](https://github.com/encode/httpx/actions?query=workflow%3APackage)
+[![Documentation Status](https://readthedocs.org/projects/httpx/badge/?version=stable)](https://www.encode.io/httpx/)
+[![pypi](https://img.shields.io/pypi/v/httpx.svg)](https://pypi.org/project/httpx/)
+[![conda](https://img.shields.io/conda/vn/conda-forge/httpx.svg)](https://anaconda.org/conda-forge/httpx)
+[![Downloads](https://pepy.tech/badge/httpx)](https://pepy.tech/project/httpx)
+[![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
 
-```shell
+HTTPX is a fully featured HTTP client library for Python 3. It includes an integrated `asyncio` and `trio` support, HTTP/2 support, a simple and consistent API, and a large ecosystem of extensions.
+
+## Key Features
+
+- **Broad compatibility**: Python 3.8+.
+- **Fully featured**: HTTP/1.1 and HTTP/2 support.
+- **Async & Sync**: Both async and sync interfaces.
+- **Streaming**: Streaming request and response bodies.
+- **Timeouts**: Flexible timeout handling.
+- **Authentication**: Digest, Basic, Bearer token authentication.
+- **Cookies**: Cookie persistence.
+- **Proxies**: HTTP/HTTPS/SOCKS proxy support.
+- **Connection Pooling**: Connection pooling and keep-alive.
+- **SSL**: SSL certificate verification.
+- **Redirects**: Automatic redirect following.
+- **Multipart**: Multipart file uploads.
+- **JSON**: JSON request and response bodies.
+- **WebSocket**: WebSocket support.
+
+## Installation
+
+Install with pip:
+
+```bash
 $ pip install httpx
 ```
 
-Now, let's get started:
+Or install with conda:
 
-```pycon
+```bash
+$ conda install -c conda-forge httpx
+```
+
+## A Quick Example
+
+### Using the synchronous API
+
+```python
 >>> import httpx
 >>> r = httpx.get('https://www.example.org/')
 >>> r
@@ -38,110 +62,35 @@ Now, let's get started:
 '<!doctype html>\n<html>\n<head>\n<title>Example Domain</title>...'
 ```
 
-Or, using the command-line client.
+### Using the asynchronous API
 
-```shell
-$ pip install 'httpx[cli]'  # The command line client is an optional dependency.
+```python
+>>> import httpx
+>>> async def main():
+...     async with httpx.AsyncClient() as client:
+...         r = await client.get('https://www.example.org/')
+...         print(r)
+...
+>>> import asyncio
+>>> asyncio.run(main())
+<Response [200 OK]>
 ```
-
-Which now allows us to use HTTPX directly from the command-line...
-
-<p align="center">
-  <img width="700" src="docs/img/httpx-help.png" alt='httpx --help'>
-</p>
-
-Sending a request...
-
-<p align="center">
-  <img width="700" src="docs/img/httpx-request.png" alt='httpx http://httpbin.org/json'>
-</p>
-
-## Features
-
-HTTPX builds on the well-established usability of `requests`, and gives you:
-
-* A broadly [requests-compatible API](https://www.python-httpx.org/compatibility/).
-* An integrated command-line client.
-* HTTP/1.1 [and HTTP/2 support](https://www.python-httpx.org/http2/).
-* Standard synchronous interface, but with [async support if you need it](https://www.python-httpx.org/async/).
-* Ability to make requests directly to [WSGI applications](https://www.python-httpx.org/advanced/transports/#wsgi-transport) or [ASGI applications](https://www.python-httpx.org/advanced/transports/#asgi-transport).
-* Strict timeouts everywhere.
-* Fully type annotated.
-* 100% test coverage.
-
-Plus all the standard features of `requests`...
-
-* International Domains and URLs
-* Keep-Alive & Connection Pooling
-* Sessions with Cookie Persistence
-* Browser-style SSL Verification
-* Basic/Digest Authentication
-* Elegant Key/Value Cookies
-* Automatic Decompression
-* Automatic Content Decoding
-* Unicode Response Bodies
-* Multipart File Uploads
-* HTTP(S) Proxy Support
-* Connection Timeouts
-* Streaming Downloads
-* .netrc Support
-* Chunked Requests
-
-## Installation
-
-Install with pip:
-
-```shell
-$ pip install httpx
-```
-
-Or, to include the optional HTTP/2 support, use:
-
-```shell
-$ pip install httpx[http2]
-```
-
-HTTPX requires Python 3.9+.
 
 ## Documentation
 
-Project documentation is available at [https://www.python-httpx.org/](https://www.python-httpx.org/).
+Project documentation is available at [https://www.encode.io/httpx/](https://www.encode.io/httpx/).
 
-For a run-through of all the basics, head over to the [QuickStart](https://www.python-httpx.org/quickstart/).
+## Contributing
 
-For more advanced topics, see the [Advanced Usage](https://www.python-httpx.org/advanced/) section, the [async support](https://www.python-httpx.org/async/) section, or the [HTTP/2](https://www.python-httpx.org/http2/) section.
+We welcome contributions! Please see our [Contributing Guide](https://github.com/encode/httpx/blob/master/.github/CONTRIBUTING.md) for more details.
 
-The [Developer Interface](https://www.python-httpx.org/api/) provides a comprehensive API reference.
+## License
 
-To find out about tools that integrate with HTTPX, see [Third Party Packages](https://www.python-httpx.org/third_party_packages/).
-
-## Contribute
-
-If you want to contribute with HTTPX check out the [Contributing Guide](https://www.python-httpx.org/contributing/) to learn how to start.
-
-## Dependencies
-
-The HTTPX project relies on these excellent libraries:
-
-* `httpcore` - The underlying transport implementation for `httpx`.
-  * `h11` - HTTP/1.1 support.
-* `certifi` - SSL certificates.
-* `idna` - Internationalized domain name support.
-* `sniffio` - Async library autodetection.
-
-As well as these optional installs:
-
-* `h2` - HTTP/2 support. *(Optional, with `httpx[http2]`)*
-* `socksio` - SOCKS proxy support. *(Optional, with `httpx[socks]`)*
-* `rich` - Rich terminal support. *(Optional, with `httpx[cli]`)*
-* `click` - Command line client support. *(Optional, with `httpx[cli]`)*
-* `brotli` or `brotlicffi` - Decoding for "brotli" compressed responses. *(Optional, with `httpx[brotli]`)*
-* `zstandard` - Decoding for "zstd" compressed responses. *(Optional, with `httpx[zstd]`)*
-
-A huge amount of credit is due to `requests` for the API layout that
-much of this work follows, as well as to `urllib3` for plenty of design
-inspiration around the lower-level networking details.
+This project is licensed under the BSD-3-Clause License - see the [LICENSE.md](https://github.com/encode/httpx/blob/master/LICENSE.md) file for details.
 
 ---
 
-<p align="center"><i>HTTPX is <a href="https://github.com/encode/httpx/blob/master/LICENSE.md">BSD licensed</a> code.<br/>Designed & crafted with care.</i><br/>&mdash; 🦋 &mdash;</p>
+## Related Projects
+
+1. related project [aiohttp](https://github.com/aio-libs/aiohttp)
+2. related project [requests](https://github.com/psf/requests)
